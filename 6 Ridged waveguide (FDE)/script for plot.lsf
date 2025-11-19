@@ -1,0 +1,136 @@
+# --- Parameters ---
+unit = 1e-6;
+
+# Sweep Top_widths: 0.80 to 1.04 um in 0.04 um steps
+widths_um = linspace(0.5, 1, 5); # [0.80, 0.84, ..., 1.04]
+etching_um = 0.5;
+N = length(widths_um);
+
+
+# write the parameters to .txt.
+#par_to_print = cell(2);
+#par_to_print{1} = [etching_um];
+#par_to_print{2} = [widths_um];
+#str = num2str(par_to_print{1}) + " \n " + num2str(par_to_print{2});
+#write("test_file.txt",str);
+
+
+# Pre-allocate cell arrays for results
+data_D = cell(N);
+data_f = cell(N);
+data_neff = cell(N);
+data_group_v = cell(N);
+
+
+
+# --- Run all simulations and store data ---
+for (k=1:N) {
+    w_um = widths_um(k);
+    
+    switchtolayout;
+    select("LN");
+    set("Top_width", w_um*unit);
+    set("Etching_depth", etching_um*unit);    
+    
+    # Solve mode and run the frequency/dispersion analysis
+    findmodes;
+    selectmode(1);
+    
+    # Configure and run the analysis group named "frequencysweep"
+    frequencysweep;
+    setanalysis("track selected mode", 1);
+    setanalysis("detailed dispersion calculation", 1);
+    runanalysis;
+    
+    # Fetch dispersion (D) and its corresponding frequency axis (f_D)
+    D = getdata("frequencysweep", "D"); # ps/(nm·km) typically
+    neff = getdata("frequencysweep", "neff");
+    group_v = getdata("frequencysweep","vg");
+    f = getdata("frequencysweep", "f_D"); # Hz
+    
+    data_D{k} = D;
+    data_f{k} = f;
+    data_neff{k} = neff;
+    data_group_v{k} = group_v/c;
+
+    filename = "Top_width_" + num2str(w_um) + "_um.txt";    
+    data_to_print = [c/f*1e6, D*1e6, neff, group_v/c];
+    write(filename, "Lambda(um)     D(ps/nm/km)    neff    group_v");    
+    write(filename, num2str(real(data_to_print), "%.2f"));
+
+    
+}
+
+# ----- plot figure: dispersion -----
+
+labels = cell(N);
+
+for (k=1:N) {
+    holdon;    
+    lam_um = (c/data_f{k})*1e6;     # λ = c/f  (m) → µm
+    plot(lam_um, data_D{k}*1e6, "Wavelength (um)", "Dispersion (ps/nm/km)");
+    labels{k} = "Top_width " + num2str(widths_um(k),"%.2f") + " um";
+
+}
+
+holdoff;
+
+# Axes, title, legend
+setplot("title", "Dispersion: Mode 1 - Top_width from 0.80 to 0.85 um");
+setplot("x min", 0.8);
+setplot("x max", 1.85);
+setplot("y min", 200);
+setplot("y max", 300);
+legend(labels);
+
+# --- Export ---
+selectfigure(1);
+exportfigure("Dispersion_test.jpg",800,600);
+
+
+
+# ----- plot figure: neff -----
+
+for (k=1:N) {
+    lam_um = (c/data_f{k})*1e6;     # λ = c/f  (m) → µm
+    plot(lam_um, real(data_neff{k}), "Wavelength (um)", "Effective refractive index");
+    labels{k} = "Top_width " + num2str(widths_um(k),"%.2f") + " um";
+    holdon;
+}
+
+holdoff;
+
+# Axes, title, legend
+setplot("title", "Effective Refractive Index: Mode 1 - Top_width from 0.80 to 0.85 um");
+setplot("x min", 0.8);
+setplot("x max", 1.85);
+setplot("y min", 1.8);
+setplot("y max", 2.2);
+legend(labels);
+
+# --- Export ---
+exportfigure("Effective refractive index_test.jpg",800,600);
+
+
+# ----- plot figure: group velocity -----
+
+for (k=1:N) {
+    lam_um = (c/data_f{k})*1e6;     # λ = c/f  (m) → µm
+    plot(lam_um, data_group_v{k}, "Wavelength (um)", "Group velocity/c0)");
+    labels{k} = "Top_width " + num2str(widths_um(k),"%.2f") + " um";
+    holdon;
+}
+
+holdoff;
+
+# Axes, title, legend
+setplot("title", "Group velocity: Mode 1 - Top_width from 0.80 to 0.85 um");
+setplot("x min", 0.8);
+setplot("x max", 1.85);
+setplot("y min", 0.4);
+setplot("y max", 0.5);
+legend(labels);
+
+# --- Export ---
+exportfigure("Group velocity_test.jpg",800,600);
+

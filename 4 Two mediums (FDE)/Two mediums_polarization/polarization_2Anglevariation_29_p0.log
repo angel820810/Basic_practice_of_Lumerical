@@ -1,0 +1,78 @@
+Ansys Lumerical 2022 R2.4 FDTD Solver Version 8.28.3216 (Windows 64bit)
+ expires (month/day/year): 2/28/2026
+using config file: Ansys Licensing set with ANSYSLMD_LICENSE_FILE
+license host: 1055@localhost
+current time: 週三 九月 3 15:12:30 2025
+Running on host: AF1312093
+host available memory (GB): 32.909304
+All processes are communicating and ready to proceed to simulation...
+Running fsp file: C:\Program Files\Lumerical\v222\bin\fdtd-engine-msmpi.exe -t 1 -remote -hide -shared-solve-license QU5TWVNfTElDRU5TSU5HX0NPTlRFWFRfREFUQT08QU5TWVNfTElDRU5TSU5HX0NPTlRFWFRfREFUQT48SUQ+YmFjYTYxZTEtNTNiZi00M2Y4LTg5MzgtMWYwMzA5YmM0NDEzPC9JRD48VFlQRT5IUENfUEFSQU1FVFJJQzwvVFlQRT48TkFNRT5IUEMgUGFyYW1ldHJpYzwvTkFNRT48SEFORExFUj41MDA1OEBBRjEzMTIwOTM8L0hBTkRMRVI+PC9BTlNZU19MSUNFTlNJTkdfQ09OVEVYVF9EQVRBPgo= C:/Users/Angel/Desktop/Lumerical PIC/FDE 3_Two mediums/Two mediums_polarization/polarization_2anglevariation_29.fsp
+number of processors is 4
+processors are distributed as: 4x1x1
+Running 2D Simulation
+Starting meshing
+Simulation size in gridpoints: 22 x 34 x 1
+Refined 0 mesh cells (0%)
+Completed meshing!
+Meshing complete in 0 seconds of CPU time
+0 0
+Starting meshing
+Simulation size in gridpoints: 22 x 34 x 1
+Refined 0 mesh cells (0%)
+Completed meshing!
+Meshing complete in 0 seconds of CPU time
+0 0
+finished material properties
+Selected kernel with optimization level: 2 and split-field propagation direction: 0
+Starting meshing
+Simulation size in gridpoints: 22 x 34 x 1
+Refined 0 mesh cells (0%)
+Completed meshing!
+Meshing complete in 0 seconds of CPU time
+0 0
+Selected kernel with optimization level: 2 and split-field propagation direction: 0
+-----------------------------------------
+Beginning initialization of 2D FDTD Simulation
+  Including TM Simulation
+Starting to add sources to simulation
+
+Adding Gaussian source propagating in X
+Starting to add boundary conditions to simulation
+Adding PML BC
+Adding parallel BC
+Adding Bloch BC
+Adding Bloch BC
+Starting to add monitors to Simulation
+Adding analysis monitor
+Adding frequency monitor
+Adding analysis monitor
+Adding frequency monitor
+Finished initialization of 2D Simulation
+-----------------------------------------
+All processes are communicating and ready to proceed to simulation...
+Starting 20838 total iterations
+0.230346% complete. Elapsed simulation time: 2.30346e-15 secs. Max time remaining: 2 secs. Auto Shutoff: 1
+2.38024% complete. Elapsed simulation time: 2.38024e-14 secs. Max time remaining: 1 secs. Auto Shutoff: 0.314756
+4.83726% complete. Elapsed simulation time: 4.83726e-14 secs. Max time remaining: 1 secs. Auto Shutoff: 0.00780058
+9.75131% complete. Elapsed simulation time: 9.75131e-14 secs. Max time remaining: 1 secs. Auto Shutoff: 0.00169574
+19.5794% complete. Elapsed simulation time: 1.95794e-13 secs. Max time remaining: 1 secs. Auto Shutoff: 0.000400085
+39.2356% complete. Elapsed simulation time: 3.92356e-13 secs. Max time remaining: 0 secs. Auto Shutoff: 1.98672e-05
+44.0344% complete. Elapsed simulation time: 4.40344e-13 secs. Max time remaining: 0 secs. Auto Shutoff: 9.55197e-06
+100% complete. Max time remaining: 0 mins, 0 secs. Auto Shutoff: 9.55197e-06
+Early termination of simulation, the autoshutoff criteria are satisfied.
+Completed 9176 iterations, or 4.403445e-13s of Simulation Time
+Process 0 starting to collect data
+    collecting TM monitor data
+    collecting TE monitor data
+    collecting TM source data
+    collecting TE source data
+Finished collecting data
+Simulation completed successfully at: 週三 九月 3 15:12:31 2025
+Overall wall time measurements in seconds: 1.06132
+    time to mesh and initialize: 0.0223559
+    time to run FDTD simulation: 0.295722
+    time to checkpoint simulation: 3e-07
+    time to finalize data and save to files: 0.0110378
+    miscellaneous time: 0.732182
+    FDTD solver speed on process 0: 23.2098 Mnodes/s
+    total FDTD solver speed on 4 processes: 92.8391 Mnodes/s

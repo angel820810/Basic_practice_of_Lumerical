@@ -1,0 +1,77 @@
+Ansys Lumerical 2022 R2.4 FDTD Solver Version 8.28.3216 (Windows 64bit)
+ expires (month/day/year): 2/28/2026
+using config file: Ansys Licensing set with ANSYSLMD_LICENSE_FILE
+license host: 1055@localhost
+current time: 週四 九月 4 14:59:49 2025
+Running on host: AF1312093
+host available memory (GB): 29.146567
+All processes are communicating and ready to proceed to simulation...
+Running fsp file: C:\Program Files\Lumerical\v222\bin\fdtd-engine-msmpi.exe -t 1 -remote -hide -shared-solve-license QU5TWVNfTElDRU5TSU5HX0NPTlRFWFRfREFUQT08QU5TWVNfTElDRU5TSU5HX0NPTlRFWFRfREFUQT48SUQ+YWIyODRmZmMtMmFlZC00MGYwLWI0MzMtYzliNmZhMDAwZTZkPC9JRD48VFlQRT5IUENfUEFSQU1FVFJJQzwvVFlQRT48TkFNRT5IUEMgUGFyYW1ldHJpYzwvTkFNRT48SEFORExFUj42NTAxMEBBRjEzMTIwOTM8L0hBTkRMRVI+PC9BTlNZU19MSUNFTlNJTkdfQ09OVEVYVF9EQVRBPgo= C:/Users/Angel/Desktop/Lumerical PIC/FDTD 3 Three mediums_anti-reflection layer/Three mediums_anti-reflection layer_polarization/polarization_2incidentangle_37.fsp
+number of processors is 4
+processors are distributed as: 2x2x1
+Running 2D Simulation
+Starting meshing
+Simulation size in gridpoints: 68 x 40 x 1
+Refined 0 mesh cells (0%)
+Completed meshing!
+Meshing complete in 0 seconds of CPU time
+0 0
+Starting meshing
+Simulation size in gridpoints: 68 x 40 x 1
+Refined 0 mesh cells (0%)
+Completed meshing!
+Meshing complete in 0 seconds of CPU time
+0 0
+finished material properties
+Selected kernel with optimization level: 2 and split-field propagation direction: 0
+Starting meshing
+Simulation size in gridpoints: 68 x 40 x 1
+Refined 0 mesh cells (0%)
+Completed meshing!
+Meshing complete in 0 seconds of CPU time
+0 0
+Selected kernel with optimization level: 2 and split-field propagation direction: 0
+-----------------------------------------
+Beginning initialization of 2D FDTD Simulation
+  Including TM Simulation
+Starting to add sources to simulation
+
+Adding Gaussian source propagating in X
+Starting to add boundary conditions to simulation
+Adding PML BC
+Adding parallel BC
+Adding parallel bloch BC
+Adding parallel BC
+Starting to add monitors to Simulation
+Adding analysis monitor
+Adding frequency monitor
+Finished initialization of 2D Simulation
+-----------------------------------------
+All processes are communicating and ready to proceed to simulation...
+Starting 42876 total iterations
+0.111951% complete. Elapsed simulation time: 1.11951e-15 secs. Max time remaining: 4 secs. Auto Shutoff: 1
+1.15683% complete. Elapsed simulation time: 1.15683e-14 secs. Max time remaining: 3 secs. Auto Shutoff: 1
+2.35098% complete. Elapsed simulation time: 2.35098e-14 secs. Max time remaining: 3 secs. Auto Shutoff: 0.339587
+4.73928% complete. Elapsed simulation time: 4.73928e-14 secs. Max time remaining: 3 secs. Auto Shutoff: 0.0223961
+9.51587% complete. Elapsed simulation time: 9.51587e-14 secs. Max time remaining: 3 secs. Auto Shutoff: 0.00640778
+19.0691% complete. Elapsed simulation time: 1.90691e-13 secs. Max time remaining: 3 secs. Auto Shutoff: 0.0011562
+38.1754% complete. Elapsed simulation time: 3.81754e-13 secs. Max time remaining: 2 secs. Auto Shutoff: 3.54493e-05
+45.2121% complete. Elapsed simulation time: 4.52121e-13 secs. Max time remaining: 2 secs. Auto Shutoff: 9.9706e-06
+100% complete. Max time remaining: 0 mins, 0 secs. Auto Shutoff: 9.9706e-06
+Early termination of simulation, the autoshutoff criteria are satisfied.
+Completed 19385 iterations, or 4.521205e-13s of Simulation Time
+Process 0 starting to collect data
+    collecting TM monitor data
+    collecting TE monitor data
+    collecting TM source data
+    collecting TE source data
+Finished collecting data
+Simulation completed successfully at: 週四 九月 4 14:59:51 2025
+Overall wall time measurements in seconds: 2.88237
+    time to mesh and initialize: 0.0399809
+    time to run FDTD simulation: 2.00774
+    time to checkpoint simulation: 3e-07
+    time to finalize data and save to files: 0.0086645
+    miscellaneous time: 0.825975
+    FDTD solver speed on process 0: 26.262 Mnodes/s
+    total FDTD solver speed on 4 processes: 105.048 Mnodes/s
